@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090a18" />
+    <title>City 2103</title>
+    <meta name="author" content="Shahdad" />
+    <meta
+      name="description"
+      content="Take a midnight walk through a rainy Tokyo neighborhood in 2103. A 3D browser game by Shahdad."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101423'/%3E%3Cpath stroke='%23ffc588' stroke-width='3' d='M6 14v5m5-10v14m5-18v22m5-17v12m5-9v6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./main.css">
+  </head>
+  <body class="boot">
+    <canvas
+      id="city"
+      aria-label="City 2103, a rainy night in the city"
+    ></canvas>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="wave" viewBox="0 0 32 24">
+          <path
+            d="M2 12L16 1l14 11-14 11Z M10 12l6-5 6 5-6 5Z"
+            stroke="currentColor"
+            stroke-width="1.7"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path
+            d="M3 9h4l5-4v14l-5-4H3z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15.6 8.7a5 5 0 0 1 0 6.6m2.9-9.8a9 9 0 0 1 0 13"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.5"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="loader">
+      <svg><use href="#wave" /></svg><small id="loading">City 2103</small>
+    </div>
+    <div id="title">
+      <section>
+        <h1>2103</h1>
+        <p class="byline">by shahdad</p>
+        <button id="begin">
+          <span class="play"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M4 12h15m-7-7 7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></span
+          ><b id="startName">Continue</b>
+        </button>
+      </section>
+      <button id="mute" aria-label="Sound on">
+        <svg><use href="#sound" /></svg>
+      </button>
+    </div>
+    <div id="hud">
+      <div id="place"></div>
+      <output id="explored" aria-live="polite">
+        <strong></strong> <span>places explored</span>
+      </output>
+      <div id="tip"></div>
+      <div id="prompt"><kbd>E</kbd><b></b></div>
+      <div id="order">
+        <button aria-label="Previous item" id="prev">‹</button><span></span
+        ><button aria-label="Next item" id="next">›</button>
+      </div>
+      <div id="extra">
+        <button id="leave"><kbd>Q</kbd><span>Get up</span></button>
+      </div>
+      <div id="touch">
+        <button id="touchPause" aria-label="Pause">Ⅱ</button>
+        <div id="pad"><i></i></div>
+        <button id="touchListen" aria-label="Map">
+          <svg><use href="#wave" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="photo">
+      <div>
+        <span>CITY 2103</span><small>02:10</small><small id="recTime"></small>
+      </div>
+      <div class="strip">
+        <span>Scroll to zoom</span><b><kbd>F</kbd> Save photo</b
+        ><b id="record"><kbd>R</kbd> Record · 8s</b><b><kbd>Esc</kbd> Pause</b>
+      </div>
+    </div>
+    <div id="pause">
+      <section>
+        <div class="brand">
+          <svg><use href="#wave" /></svg><span>City 2103</span><i></i
+          ><span id="clock">02:10</span>
+        </div>
+        <h2 id="location"></h2>
+        <div class="actions">
+          <button id="resume">Resume</button
+          ><button id="home">Home screen</button>
+        </div>
+        <div class="tools">
+          <button id="logButton">City map　↗</button>
+          <button id="photoButton">Camera　↗</button>
+        </div>
+        <div id="keys">
+          <div><kbd>WASD</kbd> Move</div>
+          <div><kbd>Mouse</kbd> Look</div>
+          <div><kbd>Shift</kbd> Run</div>
+          <div><kbd>E</kbd> Interact</div>
+          <div><kbd>Q</kbd> Leave seat</div>
+          <div><kbd>A/D</kbd> Choose</div>
+          <div><kbd>M</kbd> City map</div>
+          <div><kbd>Esc</kbd> Pause</div>
+        </div>
+        <div id="options">
+          <button id="soundOption">Sound <span>On</span></button>
+          <button id="musicOption">Music <span>On</span></button>
+          <button id="motionOption">Head bob <span>On</span></button>
+          <button id="graphicsOption">Detail <span>Auto</span></button>
+          <button id="powerOption">Frame limit <span>Display</span></button>
+          <label
+            >Look speed<input
+              type="range"
+              min=".3"
+              max="2.4"
+              step=".05"
+              id="sensitivity"
+              value="1"
+          /></label>
+        </div>
+      </section>
+      <aside id="journal" hidden>
+        <header>
+          <h2>City map</h2>
+          <span id="mapPlace"></span
+          ><button id="closeLog">Back <span aria-hidden="true">×</span></button>
+        </header>
+        <div id="mapWindow">
+          <canvas
+            id="guide"
+            width="1360"
+            height="928"
+            aria-label="City map showing your position and explored venues"
+          ></canvas>
+        </div>
+        <footer>
+          <span class="you">You</span>
+          <span class="visited">Explored</span>
+          <span class="access">Entrance</span>
+          <button id="magnify" aria-label="Zoom map" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6M7 10h6" />
+              <path id="plus" d="M10 7v6" />
+            </svg>
+          </button>
+          <b id="mapCount"></b>
+        </footer>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to visit City 2103.</noscript>
+    <script src="./main.js" defer></script>
+  </body>
+</html>
